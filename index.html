@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final - Entrega 1 - Estudiante</title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #f1f4ff;
+            font-family: Arial;
+        }
+        .card-estudiante {
+            padding: 20px;
+            border-radius: 12px;
+            background: white;
+            border: 2px solid #d9d9d9;
+            transition: 0.3s;
+        }
+        .mayor {
+            border-color: #51a351;
+            background: #e6ffe6;
+        }
+        .menor {
+            border-color: #d9534f;
+            background: #ffe6e6;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="container">
+
+        <h1 class="text-center mb-4">Entrega 1 - Panel del Estudiante</h1>
+
+        <!-- GRID SYSTEM -->
+        <div class="row">
+
+            <!-- FORMULARIO -->
+            <div class="col-md-6">
+                <div class="card p-3 shadow">
+                    <h3>Formulario del Estudiante</h3>
+
+                    <form id="formEstudiante" class="mt-3">
+                        <label class="form-label">Nombre:</label>
+                        <input type="text" id="nombre" class="form-control" required>
+
+                        <label class="form-label mt-2">Edad:</label>
+                        <input type="number" id="edad" class="form-control" required>
+
+                        <label class="form-label mt-2">Curso favorito:</label>
+                        <input type="text" id="curso" class="form-control" required>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Guardar</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="col-md-6">
+                <div id="resultado" class="card-estudiante mt-3 mt-md-0">
+                    <h4>Datos ingresados:</h4>
+                    <p id="texto">Aún no ingresaste ningún estudiante.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        const form = document.getElementById("formEstudiante");
+        const texto = document.getElementById("texto");
+        const resultado = document.getElementById("resultado");
+
+        form.addEventListener("submit", function(e){
+            e.preventDefault();
+
+            // OBTENEMOS DATOS
+            let nombre = document.getElementById("nombre").value;
+            let edad = document.getElementById("edad").value;
+            let curso = document.getElementById("curso").value;
+
+            // COERCIÓN DE DATOS (edad pasa de texto a número)
+            edad = Number(edad);
+
+            // IF PARA SABER SI ES MAYOR O MENOR
+            if(edad >= 18){
+                resultado.classList.remove("menor");
+                resultado.classList.add("mayor");
+            } else {
+                resultado.classList.remove("mayor");
+                resultado.classList.add("menor");
+            }
+
+            // MANIPULACIÓN DEL DOM
+            texto.innerHTML = `
+                <strong>Nombre:</strong> ${nombre} <br>
+                <strong>Edad:</strong> ${edad} <br>
+                <strong>Curso favorito:</strong> ${curso}
+            `;
+        });
+    </script>
+
+</body>
+</html>
